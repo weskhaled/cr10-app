@@ -119,6 +119,8 @@ const history = computed(() =>
 
     <UAlert :color="phase.color" variant="subtle" :icon="phase.icon" :title="t(`today.phase.${deadline.phase}.title`)" :description="phaseText" />
 
+    <InstallCard dismissible />
+
     <!-- headline numbers -->
     <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
       <div v-for="tile in tiles" :key="tile.label" class="rounded-lg border border-default bg-default p-3 sm:p-4">

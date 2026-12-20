@@ -4,7 +4,8 @@ Daily prep for the **carte de résident (10 years)**: the civic exam (CR level) 
 Successor of [`carte-resident-prep`](https://github.com/weskhaled/carte-resident-prep), which stays live as the fallback.
 
 **Live: <https://weskhaled.github.io/cr10-app/>** — deployed by `.github/workflows/deploy.yml` on every push to `main`.
-On a phone: open it in Safari → Share → Add to Home Screen (offline + progress kept).
+On a phone, install it: on Android, the **Install** button on Today (or Chrome menu ⋮ → Install app); on iPhone,
+Safari → Share → Add to Home Screen (offline + progress kept). Long-press the Android icon for Reels, Mock exam or Listen.
 
 Nuxt 4 · Nuxt UI 4 (Reka UI + Tailwind 4) · VueUse · @nuxtjs/i18n · client-only, static output, data in `localStorage`.
 
@@ -49,6 +50,8 @@ pnpm audio        # (re)build the morning-audio clips — macOS only, uses the s
 | `app/composables/useMorningMix.ts` · `app/utils/audio.ts` | Morning-audio playlist |
 | `public/audio/*.m4a` · `app/data/audio.json` | Generated clips (macOS French voice, AAC 32 kbps) + durations |
 | `public/sw.js` · `app/utils/offline.ts` | Service worker (clips cache-first with Range support, app shell network-first) and the "save for offline" helpers |
+| `public/manifest.webmanifest` · `app/composables/useInstall.ts` · `InstallCard.vue` | Install as an app: manifest (icons, shortcuts, screenshots for Android's install dialog; manifest and icon links in `nuxt.config.ts`), and the Install card on Today and Settings (Android's install prompt, or the Safari steps on iPhone) |
+| `public/screenshots/*.webp` | Install-dialog screenshots, made by `pnpm generate && node scripts/make-screenshots.mjs` (headless Google Chrome) |
 | `app/data/civic/official-cr.json` | 209 official question texts, as published (no options/answers) |
 | `app/data/civic/official-cr-answers.json` | Drafted options + answer + explanation + fiche link per official question, `verified: false` until checked |
 | `app/data/{civic,french}/bank.json` | Banks ported from v1: 111 civic, 52 French QCM + writing/speaking tasks |

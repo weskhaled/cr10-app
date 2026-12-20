@@ -1,14 +1,27 @@
 {
   "name": "Objectif 10 ans — carte de résident",
   "short_name": "Objectif 10 ans",
-  "description": "Daily prep for the civic exam and French B1.",
+  "description": "Daily prep for the carte de résident: civic exam and French B1. Short reels, a timed 40-question mock exam and audio for the commute. Works offline.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0f172a",
+  "background_color": "#f4f6f9",
   "theme_color": "#000091",
+  "categories": ["education"],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "screenshots/today.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "Today: deadlines, progress and what to study next" },
+    { "src": "screenshots/reels.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "Reels: swipe through short question cards" },
+    { "src": "screenshots/exam.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "Mock exam: 40 questions in 45 minutes" }
+  ],
+  "shortcuts": [
+    { "name": "Reels", "description": "Swipe through short question cards", "url": "./reels/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Mock exam", "description": "40 questions in 45 minutes", "url": "./exam/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Listen", "description": "Audio for the commute", "url": "./listen/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
   ]
 }

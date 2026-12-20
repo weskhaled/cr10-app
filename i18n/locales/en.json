@@ -257,6 +257,16 @@
     "confirmErase": "Erase all study progress (cards, daily log and mock exams)? Your dates are kept.",
     "erased": "Progress erased"
   },
+  "install": {
+    "title": "Install the app",
+    "text": "Add it to your home screen: it opens full screen like a normal app, in one tap, and works offline.",
+    "button": "Install",
+    "notNow": "Not now",
+    "installed": "Installed on this device. Open it from the home-screen icon; long-press the icon for Reels or the mock exam.",
+    "android": "On Android: Chrome menu (⋮) → Install app (or Add to home screen).",
+    "ios": "On iPhone: open it in Safari → Share → Add to Home Screen.",
+    "done": "App installed"
+  },
   "brand": {
     "tagline": "Carte de résident prep"
   },

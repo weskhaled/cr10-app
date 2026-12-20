@@ -1,13 +1,38 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { defineNuxtModule } from 'nuxt/kit'
+
+// Install-to-home-screen links, written into the static HTML so browsers see them
+// before the app starts. Prefixed with the base URL: GitHub Pages serves the app
+// under /cr10-app/ (NUXT_APP_BASE_URL), which Nuxt resolves into app.baseURL.
+const installLinks = defineNuxtModule({
+  setup(_, nuxt) {
+    const base = nuxt.options.app.baseURL
+    nuxt.options.app.head.link = [
+      ...(nuxt.options.app.head.link ?? []),
+      { rel: 'manifest', href: `${base}manifest.webmanifest` },
+      { rel: 'icon', href: `${base}favicon.ico`, sizes: '32x32' },
+      { rel: 'icon', href: `${base}icons/icon-192.png`, type: 'image/png', sizes: '192x192' },
+      { rel: 'apple-touch-icon', href: `${base}icons/apple-touch-icon.png` },
+    ]
+  },
+})
+
 export default defineNuxtConfig({
-  modules: ['@nuxt/ui', '@vueuse/nuxt', '@nuxtjs/i18n'],
+  modules: ['@nuxt/ui', '@vueuse/nuxt', '@nuxtjs/i18n', installLinks],
   // all state lives in the browser (localStorage) → client-only app, static output
   ssr: false,
   css: ['~/assets/css/main.css'],
   app: {
     head: {
       title: 'Objectif 10 ans',
-      meta: [{ name: 'description', content: 'Daily prep for the carte de résident: civic exam + French B1.' }],
+      // install-to-home-screen metadata (manifest and icon links: installLinks above)
+      meta: [
+        { name: 'description', content: 'Daily prep for the carte de résident: civic exam + French B1.' },
+        { name: 'theme-color', content: '#000091' },
+        { name: 'mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-title', content: 'Objectif 10 ans' },
+      ],
     },
   },
   // dynamic routes the crawler can't find: give them a real page (200, cacheable offline)

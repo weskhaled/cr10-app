@@ -4,20 +4,8 @@ import { ar, en, fr } from '@nuxt/ui/locale'
 const { locale, dir } = useLocaleUi()
 const UI_LOCALES = { ar, en, fr }
 
-// install-to-home-screen metadata, prefixed with the base URL (GitHub Pages sub-path)
-const base = useRuntimeConfig().app.baseURL
-useHead({
-  htmlAttrs: { lang: locale, dir },
-  link: [
-    { rel: 'manifest', href: `${base}manifest.webmanifest` },
-    { rel: 'apple-touch-icon', href: `${base}icons/apple-touch-icon.png` },
-  ],
-  meta: [
-    { name: 'theme-color', content: '#000091' },
-    { name: 'apple-mobile-web-app-capable', content: 'yes' },
-    { name: 'apple-mobile-web-app-title', content: 'Objectif 10 ans' },
-  ],
-})
+// install-to-home-screen metadata (manifest, icons, theme colour) is in nuxt.config.ts
+useHead({ htmlAttrs: { lang: locale, dir } })
 </script>
 
 <template>

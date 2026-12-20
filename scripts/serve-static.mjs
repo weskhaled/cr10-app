@@ -10,7 +10,7 @@ const port = Number(process.env.PORT) || Number(process.argv[2]) || 3011
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.ico': 'image/x-icon',
-  '.svg': 'image/svg+xml', '.m4a': 'audio/mp4', '.txt': 'text/plain; charset=utf-8',
+  '.svg': 'image/svg+xml', '.webp': 'image/webp', '.m4a': 'audio/mp4', '.txt': 'text/plain; charset=utf-8',
 }
 
 async function resolve(path) {

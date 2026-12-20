@@ -82,6 +82,8 @@ function resetProgress() {
       </div>
     </UCard>
 
+    <InstallCard />
+
     <UCard>
       <template #header><h2 class="font-semibold">{{ t('settings.data') }}</h2></template>
       <div class="space-y-3 text-sm">

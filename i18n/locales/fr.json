@@ -273,6 +273,16 @@
     "confirmErase": "Effacer toute la progression (cartes, journal et examens blancs) ? Vos dates sont conservées.",
     "erased": "Progression effacée"
   },
+  "install": {
+    "title": "Installer l'application",
+    "text": "Ajoutez-la à votre écran d'accueil : elle s'ouvre en plein écran comme une vraie application, en un geste, et fonctionne hors ligne.",
+    "button": "Installer",
+    "notNow": "Plus tard",
+    "installed": "Installée sur cet appareil. Ouvrez-la depuis l'icône de l'écran d'accueil ; un appui long sur l'icône ouvre les Reels ou l'examen blanc.",
+    "android": "Sur Android : menu de Chrome (⋮) → Installer l'application (ou Ajouter à l'écran d'accueil).",
+    "ios": "Sur iPhone : ouvrez l'app dans Safari → Partager → Sur l'écran d'accueil.",
+    "done": "Application installée"
+  },
   "brand": {
     "tagline": "Préparation carte de résident"
   },
