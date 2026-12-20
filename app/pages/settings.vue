@@ -2,6 +2,7 @@
 const { t, setLocale } = useI18n()
 const { locale } = useLocaleUi()
 const { settings, cards, days } = useStudy()
+const mock = useMockExam()
 const LANGUAGES = [
   { label: 'English', value: 'en' },
   { label: 'Français', value: 'fr' },
@@ -45,6 +46,8 @@ function resetProgress() {
   if (!confirm(t('settings.confirmErase'))) return
   cards.value = {}
   days.value = {}
+  mock.history.value = []
+  mock.discard()
   toast.add({ title: t('settings.erased'), color: 'neutral' })
 }
 </script>

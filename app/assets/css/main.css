@@ -1,3 +1,35 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
+/* Navy built around #000091 (the blue of French public services).
+   Nuxt UI draws `primary` with 500 in light mode and 400 in dark mode,
+   so 500 is the navy itself and 400 a lighter blue that reads on dark. */
+@theme static {
+  --color-navy-50: #eef0ff;
+  --color-navy-100: #dde1fe;
+  --color-navy-200: #bcc3fc;
+  --color-navy-300: #9aa3f9;
+  --color-navy-400: #8890f7;
+  --color-navy-500: #000091;
+  --color-navy-600: #00007a;
+  --color-navy-700: #000066;
+  --color-navy-800: #000052;
+  --color-navy-900: #00003d;
+  --color-navy-950: #000029;
+}
+
+/* page behind the cards: a light grey sheet in light mode, near-black in dark */
+:root {
+  --page-bg: #f4f6f9;
+}
+.dark {
+  --page-bg: var(--ui-color-neutral-950);
+}
+body {
+  background: var(--page-bg);
+}
+
+/* timers and scores don't jump as digits change */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

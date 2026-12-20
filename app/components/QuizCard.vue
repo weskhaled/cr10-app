@@ -23,6 +23,7 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+useActionBar() // the Continue bar below replaces the tab bar
 const KEYS = ['A', 'B', 'C', 'D']
 const MAX_PLAYS = 2 // like the real TCF
 const DONT_KNOW = -1

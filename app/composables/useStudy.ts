@@ -5,7 +5,7 @@ import type { AnswerCheck, CardState, DayStats, LevelResult, QuizItem, Settings,
 const DEFAULT_SETTINGS: Settings = { expiry: '2027-03-01', civicExam: '', frenchExam: '', commuteMin: 20, verifiedAudioOnly: false }
 const EMPTY_DAY: DayStats = { learned: 0, reviewed: 0, correct: 0, wrong: 0 }
 
-export const STORAGE_KEYS = ['cr10v2:settings', 'cr10v2:cards', 'cr10v2:days', 'cr10v2:checks', 'cr10v2:levels'] as const
+export const STORAGE_KEYS = ['cr10v2:settings', 'cr10v2:cards', 'cr10v2:days', 'cr10v2:checks', 'cr10v2:levels', 'cr10v2:mocks'] as const
 
 export interface TrackPlan {
   total: number

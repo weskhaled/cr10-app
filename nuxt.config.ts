@@ -12,7 +12,7 @@ export default defineNuxtConfig({
   },
   // dynamic routes the crawler can't find: give them a real page (200, cacheable offline)
   nitro: {
-    prerender: { routes: ['/session/civic', '/session/french'] },
+    prerender: { routes: ['/session/civic', '/session/french', '/exam/run'] },
   },
   // interface in English, French or Arabic (right-to-left); exam content stays in French
   i18n: {
@@ -28,6 +28,11 @@ export default defineNuxtConfig({
   },
   ui: {
     fonts: false, // no external font download — works offline
+  },
+  // light "exam paper" look by default; the header has a light / dark switch
+  colorMode: {
+    preference: 'light',
+    fallback: 'light',
   },
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },

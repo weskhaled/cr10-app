@@ -30,9 +30,12 @@ pnpm audio        # (re)build the morning-audio clips — macOS only, uses the s
 
 | Path | What |
 |---|---|
-| `app/pages/index.vue` | **Today** — deadlines, today's reviews + new items per track, streak, last 14 days |
+| `app/pages/index.vue` | **Today** — headline numbers (mastered, last mock exam, filing window), deadlines, today's reviews + new items per track, streak, last 14 days |
+| `app/assets/css/main.css` · `app/app.config.ts` | Look: navy `primary` built around #000091, grey page behind white cards, light by default (dark via the header switch). No State branding (Marianne logo / font): it's an unofficial prep app |
 | `app/pages/session/[track].vue` · `app/components/QuizCard.vue` | Study session (`civic` / `french`): due reviews first, then new items. Tap an answer or **I don't know**; feedback shows your answer vs the right one, why, and the fiche; a bar pinned at the bottom holds **Continue** / **I guessed** (a lucky guess comes back tomorrow). Keys: 1–4 / A–D, 0 = don't know, Enter = continue, G = guessed. Summary lists what to remember |
 | `app/pages/official.vue` · `app/components/QuestionCard.vue` | Official questions. **Study**: pick a theme, each question shows its 4 propositions — tap one to test yourself or show the answer; **Practise 10 questions** runs a scored session on that theme (`/session/civic?theme=…`). **Check answers**: drafted answers with the fiche and the check buttons |
+| `app/pages/exam/index.vue` · `app/pages/exam/run.vue` · `app/utils/mock.ts` | **Mock exam**: 40 questions in 45 min, 32 to pass — 28 knowledge questions from the official list + 12 situations, split per theme as in the arrêté of 10 Oct 2025 (as reported by prep sites). No feedback until you hand in; flag and question map, or strict mode (in order, no going back). The clock survives a reload; at 00:00 the paper is handed in. Results by theme, mistakes, and a session on them (`/session/civic?ids=…`) |
+| `app/layouts/default.vue` · `app/layouts/focus.vue` | App shell: header (desktop menu, language, light/dark) + tab bar on phones; `focus` has no navigation (sessions, exam). A page's own bottom bar hides the tab bar (`useActionBar`) |
 | `app/pages/level.vue` | **French level check**: grammar, reading, listening placement (A1 → B2, stops at the first failed level) + writing/speaking self-assessment; estimate per skill vs B1 |
 | `app/pages/listen.vue` | **Morning audio**: today's mix (new civic questions, missed ones, French listening, then upcoming) sized to the commute; lock-screen controls; save for offline |
 | `app/pages/settings.vue` | Expiry + exam dates, backup export/import, reset |

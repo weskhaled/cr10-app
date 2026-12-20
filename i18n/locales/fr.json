@@ -5,7 +5,13 @@
     "official": "Questions officielles",
     "level": "Test de niveau",
     "settings": "Réglages",
-    "language": "Langue"
+    "language": "Langue",
+    "exam": "Examen blanc",
+    "todayShort": "Aujourd'hui",
+    "examShort": "Examen",
+    "officialShort": "Questions",
+    "levelShort": "Niveau",
+    "main": "Navigation principale"
   },
   "track": {
     "civic": "Examen civique",
@@ -74,7 +80,22 @@
     "officialText": "{n} questions de connaissance publiées par le ministère, dans vos séances civiques. Les réponses sont des brouillons : vérifiez chacune avec sa fiche officielle.",
     "studyThem": "Les étudier",
     "last14": "14 derniers jours",
-    "dayItems": "{date} — {n} questions"
+    "dayItems": "{date} — {n} questions",
+    "tile": {
+      "civic": "Examen civique",
+      "french": "Français B1",
+      "mock": "Dernier examen blanc",
+      "filing": "Dépôt ANEF",
+      "short": "{n} sous le seuil",
+      "notTaken": "Pas encore passé",
+      "daysToOpen": "jours avant l'ouverture",
+      "daysToClose": "jours pour déposer"
+    },
+    "mockTitle": "Examen blanc",
+    "mockText": "{n} questions en {min} minutes, comme le vrai — {pass} bonnes réponses pour réussir.",
+    "mockLast": "Dernier : {score} / {total} le {date}.",
+    "mockResume": "En cours : {n} sur {total} répondues.",
+    "mockStart": "Passer un examen blanc"
   },
   "check": {
     "checked": "{n} vérifiées",
@@ -101,7 +122,9 @@
     "practiceMissed": "Refaire les {n} manquées",
     "moreTheme": "{n} de plus sur ce thème",
     "learnMore": "5 de plus",
-    "toRemember": "À retenir"
+    "toRemember": "À retenir",
+    "examMistakes": "Erreurs de l'examen blanc",
+    "backToExam": "Retour à l'examen blanc"
   },
   "quiz": {
     "kind": {
@@ -243,7 +266,83 @@
     "confirmImport": "Remplacer votre progression actuelle par cette sauvegarde ?",
     "notBackup": "Ce fichier n'est pas une sauvegarde cr10-app.",
     "importFailed": "Échec de l'import",
-    "confirmErase": "Effacer toute la progression (cartes et journal) ? Vos dates sont conservées.",
+    "confirmErase": "Effacer toute la progression (cartes, journal et examens blancs) ? Vos dates sont conservées.",
     "erased": "Progression effacée"
+  },
+  "brand": {
+    "tagline": "Préparation carte de résident"
+  },
+  "mock": {
+    "kicker": "Examen civique · carte de résident",
+    "title": "Examen blanc",
+    "intro": "Même format que le vrai examen : 40 questions, 45 minutes, une seule bonne réponse sur quatre. Votre score s'affiche à la fin.",
+    "rule": {
+      "questions": "questions, une par écran",
+      "time": "chronométrées",
+      "pass": "bonnes réponses pour réussir (80 %)",
+      "split": "connaissance + situations"
+    },
+    "timedOutTitle": "Le temps de votre dernier examen blanc est écoulé",
+    "resumeTitle": "Un examen blanc est en cours",
+    "resumeText": "{answered} sur {total} répondues · environ {min} min restantes. Le chrono a continué pendant votre absence, comme en salle d'examen.",
+    "seeResults": "Voir les résultats",
+    "resume": "Reprendre",
+    "abandon": "L'abandonner",
+    "how": {
+      "one": "Une question par écran, quatre propositions, une seule bonne réponse.",
+      "noFeedback": "Pas de correction pendant l'épreuve — score et erreurs à la fin.",
+      "flag": "Marquez une question pour y revenir ; modifiez vos réponses jusqu'à la remise de la copie.",
+      "auto": "À 00:00, vos réponses sont remises automatiquement."
+    },
+    "strict": "Mode strict",
+    "strictHelp": "Dans l'ordre, sans retour en arrière ni marquage. Nous n'avons pas pu vérifier si le vrai examen permet de revenir en arrière : entraînez-vous des deux façons.",
+    "start": "Commencer l'examen blanc",
+    "draftTitle": "Réponses en brouillon",
+    "draftText": "{n} des {total} réponses rédigées aux questions officielles n'ont pas encore été vérifiées : une erreur dans un brouillon serait comptée comme juste. Vérifiez-les sur la page Questions officielles.",
+    "splitTitle": "Questions par thème",
+    "theme": "Thème",
+    "knowledge": "Connaissance",
+    "situations": "Mises en situation",
+    "splitNote": "Répartition de l'arrêté du 10 octobre 2025 telle que rapportée par des sites de préparation ; les pages du ministère indiquent 28 questions de connaissance + 12 mises en situation. Les mises en situation ne sont pas publiées : les nôtres servent d'entraînement.",
+    "history": "Vos examens blancs",
+    "best": "Meilleur : {n} / 40",
+    "noHistory": "Aucun examen blanc pour le moment. Passez-en un pour vous situer par rapport au seuil de 32 / 40.",
+    "passLine": "Le trait foncé est le seuil de réussite : 32 / 40.",
+    "realExam": "Format du vrai examen (40 questions, 45 minutes, 32 pour réussir), source :",
+    "goTo": "Aller à la question {n}",
+    "legend": { "answered": "Répondue", "blank": "Sans réponse", "flagged": "Marquée" },
+    "leave": "Quitter l'examen (le chrono continue)",
+    "examName": "Examen civique · carte de résident",
+    "counter": "Question {i} / {n}",
+    "answeredCount": "répondues : {n}",
+    "timeLeft": "Temps restant : {time}",
+    "question": "Question {n}",
+    "knowledgeOne": "Connaissance",
+    "keyNext": "suivante",
+    "keyFlag": "marquer",
+    "map": "Questions",
+    "handIn": "Remettre la copie",
+    "previous": "Question précédente",
+    "flag": "Marquer",
+    "next": "Suivante",
+    "reviewHandIn": "Vérifier et remettre",
+    "reviewTitle": "Remettre votre copie ?",
+    "blankWarning": "Une question sans réponse vaut 0, comme une mauvaise réponse.",
+    "backToExam": "Retour à l'examen",
+    "confirmHandIn": "Remettre la copie",
+    "backToExamPage": "Retour à la page de l'examen blanc",
+    "resultsTitle": "Vos résultats",
+    "passed": "Réussi",
+    "failed": "Pas encore réussi",
+    "passedText": "Au moins {pass} bonnes réponses : vous réussiriez l'examen.",
+    "failedText": "Il faut {pass} bonnes réponses pour réussir : encore {n}.",
+    "timeUsed": "Temps utilisé : {time}",
+    "byTheme": "Par thème",
+    "byKind": "Connaissance et mises en situation",
+    "realResults": "Au vrai examen, le résultat arrive sur votre espace candidat sous 12 heures, pas à l'écran.",
+    "practiseMistakes": "Revoir mes erreurs ({n})",
+    "again": "Nouvel examen blanc",
+    "mistakes": "Vos erreurs",
+    "noAnswer": "Sans réponse"
   }
 }

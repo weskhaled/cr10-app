@@ -57,10 +57,10 @@ export function streak(days: Record<string, DayStats>, today: string): number {
 }
 
 /** Fisher–Yates, returns a new array. */
-export function shuffle<T>(list: readonly T[]): T[] {
+export function shuffle<T>(list: readonly T[], random: () => number = Math.random): T[] {
   const a = list.slice()
   for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
+    const j = Math.floor(random() * (i + 1))
     ;[a[i], a[j]] = [a[j]!, a[i]!]
   }
   return a

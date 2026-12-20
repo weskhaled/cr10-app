@@ -70,6 +70,28 @@ export interface Settings {
   verifiedAudioOnly: boolean // leave unverified draft answers out of the audio
 }
 
+/** A mock civic exam, in progress or finished. `answers[i]` is an index in the
+    item's `options` (0 = the right one), null when left blank. Times are epoch ms. */
+export interface MockRun {
+  started: number
+  finished: number | null
+  ids: string[]
+  answers: (number | null)[]
+  flags: boolean[]
+  current: number
+  strict: boolean // answer in order, no going back
+}
+
+/** A finished mock exam, kept for the history. */
+export interface MockResult {
+  on: string // ISO date
+  score: number
+  total: number
+  secs: number // time used
+  strict: boolean
+  themes: Record<string, [right: number, total: number]>
+}
+
 export type Level = 'A1' | 'A2' | 'B1' | 'B2'
 export type Band = 'pre-A1' | Level
 
