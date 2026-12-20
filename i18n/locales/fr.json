@@ -189,7 +189,8 @@
       "flagged": "Signalées",
       "checked": "Vérifiées",
       "all": "Toutes"
-    }
+    },
+    "showMore": "Afficher {n} de plus (encore {left})"
   },
   "level": {
     "title": "Test de niveau de français",
@@ -224,12 +225,18 @@
     "focus": "Priorités jusqu'à l'examen",
     "gap": "{band}, {n} niveau avant le B1 | {band}, {n} niveaux avant le B1",
     "practiceLink": "Entraînement écrit et oral",
-    "mistakes": "Vos erreurs"
+    "mistakes": "Vos erreurs",
+    "kicker": "Français B1 · TCF / TEF IRN",
+    "rule": {
+      "time": "au total, à votre rythme",
+      "parts": "parties courtes : grammaire, lecture, écoute",
+      "range": "chaque partie s'arrête quand c'est trop difficile",
+      "self": "auto-évaluation pour l'écrit et l'oral"
+    }
   },
   "listen": {
     "title": "Audio du matin",
-    "intro": "Les nouvelles questions civiques du jour, celles que vous avez manquées et quelques exercices d'écoute — la question, 3 secondes pour répondre dans votre tête, puis la réponse. Pensé pour le métro : la lecture continue écran éteint.",
-    "commute": "Trajet",
+    "intro": "Chaque extrait : la question, 3 secondes pour répondre dans votre tête, puis la réponse. La lecture continue écran éteint — dans le métro ou avant de dormir.",
     "verifiedOnly": "Réponses vérifiées uniquement",
     "summary": "{clips} extraits · ≈ {min} min",
     "noVerifiedTitle": "Aucune réponse vérifiée pour l'instant",
@@ -243,20 +250,35 @@
     "iosHint": "Sur iPhone : ouvrez l'app dans Safari → Partager → Sur l'écran d'accueil, puis utilisez-la depuis l'icône — elle fonctionne hors ligne et Safari n'effacera pas votre progression.",
     "savedAllToast": "Les {n} extraits sont enregistrés pour le hors-ligne",
     "savedMixToast": "Mix du jour enregistré pour le hors-ligne",
-    "saveFailed": "Impossible d'enregistrer pour le hors-ligne"
+    "saveFailed": "Impossible d'enregistrer pour le hors-ligne",
+    "kicker": "Apprendre à l'oreille",
+    "yourMix": "Le mix du jour",
+    "showAll": "Afficher les {n} extraits",
+    "group": {
+      "new": "Nouvelles du jour",
+      "missed": "À revoir",
+      "listening": "Écoute en français",
+      "upcoming": "Pour la suite"
+    }
   },
   "player": {
     "listening": "Français B1 · écoute",
-    "position": "{i} / {n} · encore {min} min",
     "previous": "Précédent",
     "play": "Lecture",
     "pause": "Pause",
     "next": "Suivant",
-    "album": "Objectif 10 ans — audio du matin"
+    "album": "Objectif 10 ans — audio du matin",
+    "nowPlaying": "En cours de lecture",
+    "left": "encore {min} min dans le mix",
+    "seek": "Position dans l'extrait",
+    "sleep": "Minuterie de sommeil",
+    "sleepOff": "Désactiver la minuterie",
+    "sleepIn": "arrêt dans {min} min",
+    "openPlayer": "Ouvrir le lecteur",
+    "listened": "Écouté aujourd'hui"
   },
   "settings": {
     "title": "Réglages",
-    "dates": "Dates",
     "expiry": "Expiration du titre de séjour",
     "expiryHelp": "Indiquée sur votre carte actuelle.",
     "civic": "Examen civique",
@@ -271,7 +293,47 @@
     "notBackup": "Ce fichier n'est pas une sauvegarde cr10-app.",
     "importFailed": "Échec de l'import",
     "confirmErase": "Effacer toute la progression (cartes, journal et examens blancs) ? Vos dates sont conservées.",
-    "erased": "Progression effacée"
+    "erased": "Progression effacée",
+    "intro": "Enregistrés sur cet appareil uniquement.",
+    "display": "Affichage",
+    "theme": "Thème",
+    "themeLight": "Clair",
+    "themeDark": "Sombre",
+    "themeAuto": "Auto",
+    "textSize": "Taille du texte",
+    "textSizeHelp": "Un texte plus grand pour lire dans les transports ou le soir.",
+    "sizeNormal": "Normale",
+    "sizeLarge": "Grande",
+    "sizeLarger": "Très grande",
+    "study": "Examen et révisions",
+    "haptics": "Vibrer aux réponses",
+    "hapticsHelp": "Une courte vibration quand vous répondez (téléphones Android).",
+    "audio": "Audio",
+    "commute": "Durée du mix (minutes)",
+    "commuteHelp": "La durée du mix audio du jour — celle de votre trajet.",
+    "speed": "Vitesse de lecture",
+    "verifiedHelp": "Retire de l'audio les réponses rédigées qui n'ont pas encore été vérifiées.",
+    "reelsSound": "Lire les cartes Reels à voix haute",
+    "reelsSoundHelp": "Joue l'audio de chaque carte quand elle apparaît (voix française).",
+    "storage": "Hors ligne et stockage",
+    "offlineClips": "Audio enregistré hors ligne",
+    "offlineClipsValue": "{n} / {total} extraits sur cet appareil",
+    "saveClips": "Enregistrer",
+    "removeClips": "Supprimer",
+    "confirmRemoveAudio": "Supprimer les extraits audio enregistrés sur cet appareil ? Ils se téléchargeront à nouveau quand vous les écouterez en ligne.",
+    "audioRemoved": "Audio enregistré supprimé",
+    "protect": "Protéger votre progression",
+    "protectHelp": "Demande au navigateur de ne jamais effacer les données de l'app quand le téléphone manque de place. Généralement accordé une fois l'app installée.",
+    "protectedBadge": "Protégée",
+    "protectButton": "Protéger",
+    "protectedToast": "Votre progression est protégée",
+    "protectRefused": "Le navigateur a refusé pour l'instant — installez l'app puis réessayez.",
+    "used": "Sur cet appareil : progression {kb} Ko · fichiers hors ligne {mb} Mo.",
+    "lastBackup": "Dernière sauvegarde : {date}",
+    "noBackup": "Aucune sauvegarde — exportez-en une pour ne pas perdre votre progression.",
+    "about": "À propos",
+    "unofficial": "Objectif 10 ans est une application de révision indépendante. Ce n'est pas un service officiel de l'État : vérifiez toujours les règles sur les sites officiels.",
+    "version": "Version du {date}"
   },
   "install": {
     "title": "Installer l'application",

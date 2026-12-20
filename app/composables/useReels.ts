@@ -16,7 +16,7 @@ const CLIPS = (audio as { clips: Record<string, { sec: number }> }).clips
 const LOOKAHEAD = 3 // cards made ahead of the one on screen, so a missed item comes back close to on time
 
 export function useReels() {
-  const { cards, today, grade } = useStudy()
+  const { cards, today, grade, settings } = useStudy()
   const base = useRuntimeConfig().app.baseURL
   const source = useLocalStorage<ReelSource>('cr10v2:reels-source', 'civic')
   const sound = useLocalStorage('cr10v2:reels-sound', false)
@@ -55,7 +55,7 @@ export function useReels() {
       if (!stats.missed.includes(card.id!)) stats.missed.push(card.id!)
     }
     onResult(state, card.id!, pos, right ? 'right' : 'wrong')
-    if ('vibrate' in navigator) navigator.vibrate(right ? 12 : [30, 40, 30])
+    if (settings.value.haptics) buzz(right)
   }
 
   /** Quiz: `picked` is an index in item.options (0 = right). */

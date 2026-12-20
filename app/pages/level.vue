@@ -72,24 +72,44 @@ const mistakes = computed(() =>
   SKILL_ORDER.flatMap((s) => answers[s].filter((a) => !a.correct)).map((a) => ITEMS.find((i) => i.id === a.id)!))
 
 const bandLabel = (b: Band) => (b === 'pre-A1' ? t('skill.belowA1') : b)
+
+const RULES = computed(() => [
+  { icon: 'i-lucide-timer', value: `≈ ${t('common.minutes', { n: 15 })}`, label: t('level.rule.time'), ltr: false },
+  { icon: 'i-lucide-layers', value: '3', label: t('level.rule.parts'), ltr: true },
+  { icon: 'i-lucide-signal', value: 'A1 → B2', label: t('level.rule.range'), ltr: true },
+  { icon: 'i-lucide-user-check', value: t('common.minutes', { n: 1 }), label: t('level.rule.self'), ltr: false },
+])
 </script>
 
 <template>
   <div class="space-y-6 pb-24">
-    <div class="flex items-center gap-2">
-      <UButton to="/" icon="i-lucide-arrow-left" variant="ghost" color="neutral" :aria-label="t('common.backToToday')" :ui="{ leadingIcon: 'rtl:-scale-x-100' }" />
-      <h1 class="text-2xl font-bold">{{ t('level.title') }}</h1>
-    </div>
+    <PageHeader
+      :kicker="t('level.kicker')"
+      :title="t('level.title')"
+      :intro="step === 'intro' ? t('level.intro1') : undefined"
+      back="/"
+      :back-label="t('common.backToToday')"
+    />
 
     <!-- intro -->
-    <UCard v-if="step === 'intro'">
-      <div class="space-y-3 text-sm">
-        <p>{{ t('level.intro1') }}</p>
-        <p>{{ t('level.intro2') }}</p>
-        <p class="text-muted">{{ t('level.intro3') }}</p>
-        <UButton icon="i-lucide-play" @click="start">{{ t('level.start') }}</UButton>
+    <template v-if="step === 'intro'">
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div v-for="r in RULES" :key="r.label" class="rounded-lg border border-default bg-default p-3">
+          <UIcon :name="r.icon" class="size-5 text-primary" />
+          <p class="mt-2 text-xl font-bold text-highlighted tabular"><span :dir="r.ltr ? 'ltr' : undefined">{{ r.value }}</span></p>
+          <p class="text-xs text-muted">{{ r.label }}</p>
+        </div>
       </div>
-    </UCard>
+      <UCard>
+        <div class="space-y-4">
+          <ul class="space-y-2 text-sm">
+            <li class="flex gap-2"><UIcon name="i-lucide-headphones" class="mt-0.5 size-4 shrink-0 text-primary" />{{ t('level.intro2') }}</li>
+            <li class="flex gap-2 text-muted"><UIcon name="i-lucide-info" class="mt-0.5 size-4 shrink-0" />{{ t('level.intro3') }}</li>
+          </ul>
+          <UButton size="xl" block icon="i-lucide-play" @click="start">{{ t('level.start') }}</UButton>
+        </div>
+      </UCard>
+    </template>
 
     <!-- placement items -->
     <template v-else-if="step === 'test' && current">

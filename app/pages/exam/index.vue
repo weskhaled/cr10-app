@@ -2,11 +2,12 @@
 /* Mock civic exam: the rules, the split per theme, strict mode, the history. */
 const { t } = useI18n()
 const { date } = useLocaleUi()
-const { checkStats } = useStudy()
+const { checkStats, settings } = useStudy()
 const mock = useMockExam()
 const { run, history, inProgress, best } = mock
 
-const strict = ref(false)
+// remembered, and also set in Settings
+const strict = computed({ get: () => settings.value.strictExam, set: (v: boolean) => (settings.value.strictExam = v) })
 const RULES = computed(() => [
   { icon: 'i-lucide-list-ordered', value: String(MOCK.questions), label: t('mock.rule.questions'), ltr: true },
   { icon: 'i-lucide-timer', value: t('common.minutes', { n: MOCK.minutes }), label: t('mock.rule.time'), ltr: false },
@@ -32,11 +33,7 @@ function begin() {
 
 <template>
   <div class="space-y-6">
-    <div>
-      <p class="text-sm font-medium text-primary">{{ t('mock.kicker') }}</p>
-      <h1 class="text-2xl font-bold text-highlighted">{{ t('mock.title') }}</h1>
-      <p class="mt-1 text-sm text-muted">{{ t('mock.intro') }}</p>
-    </div>
+    <PageHeader :kicker="t('mock.kicker')" :title="t('mock.title')" :intro="t('mock.intro')" />
 
     <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
       <div v-for="r in RULES" :key="r.label" class="rounded-lg border border-default bg-default p-3">

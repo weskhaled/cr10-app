@@ -68,7 +68,12 @@ export interface Settings {
   frenchExam: string // booked TCF/TEF date, '' if not booked
   commuteMin: number // length of the morning-audio mix
   verifiedAudioOnly: boolean // leave unverified draft answers out of the audio
+  textSize: TextSize // interface text size (scales the whole page)
+  haptics: boolean // vibrate on right / wrong answers (phones)
+  strictExam: boolean // mock exam: strict mode switched on by default
 }
+
+export type TextSize = 'normal' | 'large' | 'larger'
 
 /** A mock civic exam, in progress or finished. `answers[i]` is an index in the
     item's `options` (0 = the right one), null when left blank. Times are epoch ms. */

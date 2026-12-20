@@ -35,6 +35,10 @@ export default defineNuxtConfig({
       ],
     },
   },
+  // shown in Settings → About
+  runtimeConfig: {
+    public: { buildDate: new Date().toISOString().slice(0, 10) },
+  },
   // dynamic routes the crawler can't find: give them a real page (200, cacheable offline)
   nitro: {
     prerender: { routes: ['/session/civic', '/session/french', '/exam/run'] },

@@ -1,11 +1,16 @@
 <script setup lang="ts">
+/* Morning audio: the player and today's mix (AudioPlayer), with the mix
+   options and the offline download on the side. */
+definePageMeta({ wide: true })
+
 const { t } = useI18n()
 const { settings, logListen } = useStudy()
 const { mix, src, allSources, clipCount } = useMorningMix()
+const { ios } = useInstall()
 const base = useRuntimeConfig().app.baseURL
 const toast = useToast()
 
-const COMMUTE = computed(() => [10, 15, 20, 30, 45].map((m) => ({ label: t('common.minutes', { n: m }), value: m })))
+const COMMUTE = [10, 15, 20, 30, 45].map((m) => ({ label: String(m), value: m }))
 const minutes = computed(() => totalMinutes(mix.value))
 
 const saving = ref(false)
@@ -34,41 +39,56 @@ async function save(all: boolean) {
 
 <template>
   <div class="space-y-6">
-    <div>
-      <h1 class="text-2xl font-bold">{{ t('listen.title') }}</h1>
-      <p class="mt-1 text-sm text-muted">{{ t('listen.intro') }}</p>
-    </div>
+    <PageHeader :kicker="t('listen.kicker')" :title="t('listen.title')" :intro="t('listen.intro')" />
 
-    <div class="flex flex-wrap items-center gap-3">
-      <UFormField :label="t('listen.commute')" :ui="{ root: 'flex items-center gap-2', label: 'text-sm' }">
-        <USelect v-model="settings.commuteMin" :items="COMMUTE" class="w-28" />
-      </UFormField>
-      <USwitch v-model="settings.verifiedAudioOnly" :label="t('listen.verifiedOnly')" />
-      <span class="ms-auto text-sm text-muted">{{ t('listen.summary', { clips: mix.length, min: minutes }) }}</span>
-    </div>
+    <AudioPlayer :clips="mix" :src="src" @listened="logListen()">
+      <template #empty>
+        <UAlert
+          color="warning"
+          variant="subtle"
+          icon="i-lucide-volume-x"
+          :title="settings.verifiedAudioOnly ? t('listen.noVerifiedTitle') : t('listen.noClipsTitle')"
+          :description="settings.verifiedAudioOnly ? t('listen.noVerifiedText') : t('listen.noClipsText')"
+        />
+      </template>
 
-    <UAlert
-      v-if="!mix.length"
-      color="warning"
-      variant="subtle"
-      icon="i-lucide-volume-x"
-      :title="settings.verifiedAudioOnly ? t('listen.noVerifiedTitle') : t('listen.noClipsTitle')"
-      :description="settings.verifiedAudioOnly ? t('listen.noVerifiedText') : t('listen.noClipsText')"
-    />
-    <AudioPlayer v-else :clips="mix" :src="src" @listened="logListen()" />
+      <template #side>
+        <!-- mix options -->
+        <UCard>
+          <div class="space-y-4">
+            <div class="flex items-baseline justify-between gap-2">
+              <h2 class="font-semibold text-highlighted">{{ t('listen.yourMix') }}</h2>
+              <span class="text-sm text-muted">{{ t('listen.summary', { clips: mix.length, min: minutes }) }}</span>
+            </div>
+            <div class="space-y-2">
+              <p class="text-sm text-muted">{{ t('settings.commute') }}</p>
+              <Segmented v-model="settings.commuteMin" :items="COMMUTE" :label="t('settings.commute')" block />
+            </div>
+            <USwitch v-model="settings.verifiedAudioOnly" :label="t('listen.verifiedOnly')" />
+          </div>
+        </UCard>
 
-    <UCard>
-      <template #header><h2 class="font-semibold">{{ t('listen.offlineTitle') }}</h2></template>
-      <div class="space-y-3 text-sm">
-        <p v-if="offlineReady">{{ t('listen.saved', { saved: savedInMix, total: mix.length }) }}</p>
-        <div class="flex flex-wrap gap-2">
-          <UButton icon="i-lucide-download" :loading="saving" :disabled="!offlineReady || !mix.length" @click="save(false)">{{ t('listen.saveMix') }}</UButton>
-          <UButton icon="i-lucide-hard-drive-download" variant="outline" :loading="saving" :disabled="!offlineReady" @click="save(true)">
-            {{ t('listen.saveAll', { n: clipCount }) }}
-          </UButton>
-        </div>
-        <p class="text-xs text-muted">{{ t('listen.iosHint') }}</p>
-      </div>
-    </UCard>
+        <!-- offline -->
+        <UCard>
+          <div class="space-y-3 text-sm">
+            <div class="flex items-center gap-2">
+              <UIcon name="i-lucide-wifi-off" class="size-5 text-primary" />
+              <h2 class="font-semibold text-highlighted">{{ t('listen.offlineTitle') }}</h2>
+            </div>
+            <template v-if="offlineReady && mix.length">
+              <UProgress :model-value="savedInMix" :max="mix.length" size="sm" :color="savedInMix === mix.length ? 'success' : 'primary'" />
+              <p class="text-muted">{{ t('listen.saved', { saved: savedInMix, total: mix.length }) }}</p>
+            </template>
+            <div class="flex flex-wrap gap-2">
+              <UButton icon="i-lucide-download" :loading="saving" :disabled="!offlineReady || !mix.length" @click="save(false)">{{ t('listen.saveMix') }}</UButton>
+              <UButton icon="i-lucide-hard-drive-download" variant="outline" :loading="saving" :disabled="!offlineReady" @click="save(true)">
+                {{ t('listen.saveAll', { n: clipCount }) }}
+              </UButton>
+            </div>
+            <p v-if="ios" class="text-xs text-muted">{{ t('listen.iosHint') }}</p>
+          </div>
+        </UCard>
+      </template>
+    </AudioPlayer>
   </div>
 </template>

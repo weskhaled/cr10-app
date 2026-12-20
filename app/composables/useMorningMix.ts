@@ -17,10 +17,10 @@ export function useMorningMix() {
     const french = [...listening.filter((i) => !cards.value[i.id]), ...listening.filter((i) => cards.value[i.id])]
     return fillPlaylist(
       [
-        { track: 'civic', items: civic.fresh },
-        { track: 'civic', items: missed },
-        { track: 'french', items: french.slice(0, FRENCH_PER_MIX) },
-        { track: 'civic', items: upcoming },
+        { group: 'new', track: 'civic', items: civic.fresh },
+        { group: 'missed', track: 'civic', items: missed },
+        { group: 'listening', track: 'french', items: french.slice(0, FRENCH_PER_MIX) },
+        { group: 'upcoming', track: 'civic', items: upcoming },
       ],
       CLIPS,
       settings.value.commuteMin * 60,

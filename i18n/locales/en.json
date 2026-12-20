@@ -173,7 +173,8 @@
       "flagged": "Flagged",
       "checked": "Checked / verified",
       "all": "All"
-    }
+    },
+    "showMore": "Show {n} more ({left} left)"
   },
   "level": {
     "title": "French level check",
@@ -208,12 +209,18 @@
     "focus": "Focus until the exam",
     "gap": "{band}, 1 level to B1 | {band}, {n} levels to B1",
     "practiceLink": "Writing & speaking practice",
-    "mistakes": "Your mistakes"
+    "mistakes": "Your mistakes",
+    "kicker": "French B1 · TCF / TEF IRN",
+    "rule": {
+      "time": "in total, at your pace",
+      "parts": "short parts: grammar, reading, listening",
+      "range": "each part stops when it gets too hard",
+      "self": "self-check for writing and speaking"
+    }
   },
   "listen": {
     "title": "Morning audio",
-    "intro": "Today's new civic questions, the ones you missed, and a few French listening exercises — question, 3-second pause to answer in your head, then the answer. Made for the metro: it keeps playing with the screen off.",
-    "commute": "Commute",
+    "intro": "Each clip: the question, a 3-second pause to answer in your head, then the answer. It keeps playing with the screen off — on the metro or before sleep.",
     "verifiedOnly": "Verified answers only",
     "summary": "{clips} clips · ≈ {min} min",
     "noVerifiedTitle": "No verified answers yet",
@@ -227,20 +234,35 @@
     "iosHint": "On iPhone: open the app in Safari → Share → Add to Home Screen, then use it from the home-screen icon — it works offline there and Safari won't erase your progress.",
     "savedAllToast": "All {n} clips saved for offline",
     "savedMixToast": "Today's mix saved for offline",
-    "saveFailed": "Could not save for offline"
+    "saveFailed": "Could not save for offline",
+    "kicker": "Learn by ear",
+    "yourMix": "Today's mix",
+    "showAll": "Show all {n} clips",
+    "group": {
+      "new": "New today",
+      "missed": "To review",
+      "listening": "French listening",
+      "upcoming": "Coming up"
+    }
   },
   "player": {
     "listening": "French B1 · listening",
-    "position": "{i} / {n} · {min} min left",
     "previous": "Previous",
     "play": "Play",
     "pause": "Pause",
     "next": "Next",
-    "album": "Objectif 10 ans — morning mix"
+    "album": "Objectif 10 ans — morning mix",
+    "nowPlaying": "Now playing",
+    "left": "{min} min left in the mix",
+    "seek": "Position in the clip",
+    "sleep": "Sleep timer",
+    "sleepOff": "Turn off the timer",
+    "sleepIn": "stops in {min} min",
+    "openPlayer": "Open the player",
+    "listened": "Listened today"
   },
   "settings": {
     "title": "Settings",
-    "dates": "Dates",
     "expiry": "Titre de séjour expires",
     "expiryHelp": "From your current card.",
     "civic": "Civic exam",
@@ -255,7 +277,47 @@
     "notBackup": "This file is not a cr10-app backup.",
     "importFailed": "Import failed",
     "confirmErase": "Erase all study progress (cards, daily log and mock exams)? Your dates are kept.",
-    "erased": "Progress erased"
+    "erased": "Progress erased",
+    "intro": "Saved on this device only.",
+    "display": "Display",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeAuto": "Auto",
+    "textSize": "Text size",
+    "textSizeHelp": "Bigger text for reading on the move or at night.",
+    "sizeNormal": "Normal",
+    "sizeLarge": "Large",
+    "sizeLarger": "Larger",
+    "study": "Exam & study",
+    "haptics": "Vibrate on answers",
+    "hapticsHelp": "A short buzz when you answer (Android phones).",
+    "audio": "Audio",
+    "commute": "Mix length (minutes)",
+    "commuteHelp": "How long today's audio mix lasts — the length of your commute.",
+    "speed": "Playback speed",
+    "verifiedHelp": "Leaves drafted answers that haven't been checked out of the audio.",
+    "reelsSound": "Read Reels cards aloud",
+    "reelsSoundHelp": "Plays each card's audio as it appears (French voice).",
+    "storage": "Offline & storage",
+    "offlineClips": "Audio saved for offline",
+    "offlineClipsValue": "{n} / {total} clips on this device",
+    "saveClips": "Save clips",
+    "removeClips": "Remove",
+    "confirmRemoveAudio": "Remove the saved audio clips from this device? They download again when you play them online.",
+    "audioRemoved": "Saved audio removed",
+    "protect": "Protect your progress",
+    "protectHelp": "Asks the browser never to clear this app's data when the phone runs low on space. Usually granted once the app is installed.",
+    "protectedBadge": "Protected",
+    "protectButton": "Protect",
+    "protectedToast": "Your progress is protected",
+    "protectRefused": "The browser said no for now — install the app and try again.",
+    "used": "On this device: progress {kb} KB · offline files {mb} MB.",
+    "lastBackup": "Last backup: {date}",
+    "noBackup": "No backup yet — export one to keep your progress safe.",
+    "about": "About",
+    "unofficial": "Objectif 10 ans is an independent study app. It is not an official service of the French State: always check the rules on the official sites.",
+    "version": "Version of {date}"
   },
   "install": {
     "title": "Install the app",

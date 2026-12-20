@@ -29,11 +29,11 @@ const links = computed(() => [
   { label: t('nav.official'), to: '/official', icon: 'i-lucide-landmark', short: t('nav.officialShort') },
   { label: t('nav.listen'), to: '/listen', icon: 'i-lucide-headphones', short: t('nav.listen') },
 ])
-// short labels, so the brand keeps its room in the header
+// short labels and no icons, so the brand keeps its room in French and Arabic too
+// (Settings is the gear on the right)
 const desktopLinks = computed(() => [
-  ...links.value.map((l) => ({ label: l.to === '/exam' ? l.label : l.short, to: l.to, icon: l.icon })),
-  { label: t('nav.levelShort'), to: '/level', icon: 'i-lucide-gauge' },
-  { label: t('nav.settings'), to: '/settings', icon: 'i-lucide-settings' },
+  ...links.value.map((l) => ({ label: l.to === '/exam' ? l.label : l.short, to: l.to })),
+  { label: t('nav.levelShort'), to: '/level' },
 ])
 
 const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.startsWith(to))
@@ -48,13 +48,12 @@ const width = computed(() => (route.meta.wide ? 'max-w-5xl' : 'max-w-3xl'))
           <span class="grid size-8 place-items-center rounded-md bg-primary text-sm font-bold text-inverted" aria-hidden="true">10</span>
           <span class="leading-tight">
             <span class="block text-base font-semibold text-highlighted">Objectif 10 ans</span>
-            <span class="block text-xs font-normal text-muted lg:hidden xl:block">{{ t('brand.tagline') }}</span>
+            <span class="block text-xs font-normal text-muted lg:hidden">{{ t('brand.tagline') }}</span>
           </span>
         </span>
       </template>
 
-      <!-- icons only when there's room for them next to the labels -->
-      <UNavigationMenu :items="desktopLinks" :ui="{ link: 'text-sm', linkLeadingIcon: 'hidden xl:inline-flex' }" />
+      <UNavigationMenu :items="desktopLinks" :ui="{ link: 'text-sm' }" />
 
       <template #right>
         <UDropdownMenu :items="languageItems">
@@ -63,7 +62,14 @@ const width = computed(() => (route.meta.wide ? 'max-w-5xl' : 'max-w-3xl'))
           </UButton>
         </UDropdownMenu>
         <UColorModeButton />
-        <UButton to="/settings" icon="i-lucide-settings" color="neutral" variant="ghost" class="lg:hidden" :aria-label="t('nav.settings')" />
+        <UButton
+          to="/settings"
+          icon="i-lucide-settings"
+          :color="isActive('/settings') ? 'primary' : 'neutral'"
+          variant="ghost"
+          :aria-label="t('nav.settings')"
+          :aria-current="isActive('/settings') ? 'page' : undefined"
+        />
       </template>
     </UHeader>
 

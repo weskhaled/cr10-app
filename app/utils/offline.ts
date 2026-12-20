@@ -20,6 +20,24 @@ export async function saveForOffline(base: string, audioUrls: string[]): Promise
   return cachedCount(audioUrls)
 }
 
+/** Space used by this app on the device (localStorage, caches…), and whether the browser keeps it under storage pressure. */
+export async function storageInfo(): Promise<{ usage: number; quota: number; persisted: boolean } | null> {
+  if (!navigator.storage?.estimate) return null
+  const { usage = 0, quota = 0 } = await navigator.storage.estimate()
+  const persisted = (await navigator.storage.persisted?.()) ?? false
+  return { usage, quota, persisted }
+}
+
+/** Asks the browser not to clear this app's data when the device runs low on space. */
+export async function persistStorage(): Promise<boolean> {
+  return (await navigator.storage?.persist?.()) ?? false
+}
+
+/** Removes the saved audio clips (they are downloaded again when played). */
+export async function clearAudio(): Promise<void> {
+  if (canCache()) await caches.delete(AUDIO_CACHE)
+}
+
 export async function cachedCount(audioUrls: string[]): Promise<number> {
   if (!canCache()) return 0
   const audio = await caches.open(AUDIO_CACHE)

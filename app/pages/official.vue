@@ -42,6 +42,11 @@ const themes = computed(() =>
   }))
 const current = computed(() => themes.value.find((th) => th.id === theme.value)!)
 
+// long lists come 10 at a time
+const PAGE = 10
+const shown = ref(PAGE)
+watch([mode, theme, query, filter], () => (shown.value = PAGE))
+
 // study: the selected theme, or every theme while searching; check: by status
 const list = computed(() => {
   const q = fold(query.value.trim())
@@ -55,10 +60,7 @@ const list = computed(() => {
 
 <template>
   <div class="space-y-5">
-    <div>
-      <h1 class="text-2xl font-bold">{{ t('official.title') }}</h1>
-      <p class="mt-1 text-sm text-muted">{{ t('official.intro', { n: OFFICIAL.count }) }}</p>
-    </div>
+    <PageHeader :kicker="t('mock.kicker')" :title="t('official.title')" :intro="t('official.intro', { n: OFFICIAL.count })" />
 
     <div class="flex gap-1 rounded-lg bg-elevated p-1">
       <UButton
@@ -84,7 +86,7 @@ const list = computed(() => {
 
     <!-- ===== Study ===== -->
     <template v-if="mode === 'study'">
-      <div class="flex flex-wrap gap-2" role="tablist" :aria-label="t('official.themes')">
+      <div class="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0" role="tablist" :aria-label="t('official.themes')">
         <button
           v-for="th in themes"
           :key="th.id"
@@ -92,11 +94,11 @@ const list = computed(() => {
           role="tab"
           lang="fr"
           :aria-selected="th.id === theme && !query"
-          class="rounded-full border px-3 py-1.5 text-sm transition"
-          :class="th.id === theme && !query ? 'border-primary bg-primary text-inverted' : 'border-default hover:border-primary/60'"
+          class="shrink-0 snap-start rounded-full border px-3 py-1.5 text-sm whitespace-nowrap transition"
+          :class="th.id === theme && !query ? 'border-primary bg-primary text-inverted' : 'border-default bg-default hover:border-primary/60'"
           @click="theme = th.id; query = ''"
         >
-          {{ th.label }} <span class="opacity-70">· {{ th.total }}</span>
+          {{ th.label }} <span class="tabular opacity-70">· {{ th.mastered }}/{{ th.total }}</span>
         </button>
       </div>
 
@@ -116,8 +118,11 @@ const list = computed(() => {
       <p v-if="query" class="text-sm text-muted">{{ t('official.found', list.length) }}</p>
 
       <div class="space-y-3">
-        <QuestionCard v-for="(item, i) in list" :key="item.id" :item="item" :n="query ? undefined : i + 1" />
+        <QuestionCard v-for="(item, i) in list.slice(0, shown)" :key="item.id" :item="item" :n="query ? undefined : i + 1" />
       </div>
+      <UButton v-if="list.length > shown" variant="outline" color="neutral" block icon="i-lucide-chevrons-down" @click="shown += PAGE">
+        {{ t('official.showMore', { n: Math.min(PAGE, list.length - shown), left: list.length - shown }) }}
+      </UButton>
     </template>
 
     <!-- ===== Check the drafted answers ===== -->
@@ -144,10 +149,13 @@ const list = computed(() => {
       <p class="text-sm text-muted">{{ t('official.count', list.length) }}</p>
 
       <div class="space-y-3">
-        <QuestionCard v-for="item in list" :key="item.id" :item="item" reveal>
+        <QuestionCard v-for="item in list.slice(0, shown)" :key="item.id" :item="item" reveal>
           <AnswerCheckBar :id="item.id" :verified="item.verified" :fiche="item.ref" :note="item.note" />
         </QuestionCard>
       </div>
+      <UButton v-if="list.length > shown" variant="outline" color="neutral" block icon="i-lucide-chevrons-down" @click="shown += PAGE">
+        {{ t('official.showMore', { n: Math.min(PAGE, list.length - shown), left: list.length - shown }) }}
+      </UButton>
     </template>
 
     <p class="text-xs text-muted">

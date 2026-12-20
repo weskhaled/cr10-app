@@ -23,6 +23,7 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+const { settings } = useStudy()
 useActionBar() // the Continue bar below replaces the tab bar
 const KEYS = ['A', 'B', 'C', 'D']
 const MAX_PLAYS = 2 // like the real TCF
@@ -45,6 +46,7 @@ const KIND_COLOR = { new: 'primary', review: 'neutral', again: 'warning' } as co
 function pick(i: number) {
   if (answered.value || (i !== DONT_KNOW && (i < 0 || i >= order.length))) return
   picked.value = i
+  if (settings.value.haptics && !props.test && i !== DONT_KNOW) buzz(isRight.value)
   if (props.test) {
     // short pause so the tap is visible before the next item
     setTimeout(() => emit('answer', isRight.value), 250)

@@ -2,7 +2,16 @@
    by every page. */
 import type { AnswerCheck, CardState, DayStats, LevelResult, QuizItem, Settings, Track } from '~/types/study'
 
-const DEFAULT_SETTINGS: Settings = { expiry: '2027-03-01', civicExam: '', frenchExam: '', commuteMin: 20, verifiedAudioOnly: false }
+const DEFAULT_SETTINGS: Settings = {
+  expiry: '2027-03-01',
+  civicExam: '',
+  frenchExam: '',
+  commuteMin: 20,
+  verifiedAudioOnly: false,
+  textSize: 'normal',
+  haptics: true,
+  strictExam: false,
+}
 const EMPTY_DAY: DayStats = { learned: 0, reviewed: 0, correct: 0, wrong: 0 }
 
 export const STORAGE_KEYS = ['cr10v2:settings', 'cr10v2:cards', 'cr10v2:days', 'cr10v2:checks', 'cr10v2:levels', 'cr10v2:mocks'] as const
