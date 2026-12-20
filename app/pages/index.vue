@@ -139,6 +139,21 @@ const history = computed(() =>
     <div class="grid gap-6 lg:grid-cols-3">
       <!-- main column -->
       <div class="space-y-6 lg:col-span-2">
+        <!-- reels -->
+        <NuxtLink
+          to="/reels"
+          class="flex items-center gap-4 rounded-lg bg-navy-950 p-4 text-white ring-1 ring-navy-800 transition hover:ring-navy-300 sm:p-5"
+        >
+          <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-white/10"><UIcon name="i-lucide-smartphone" class="size-6" /></span>
+          <span class="min-w-0 flex-1">
+            <span class="block font-semibold">{{ t('today.reelsTitle') }}</span>
+            <span class="block text-sm text-white/70">{{ t('today.reelsText', { n: REELS.goal }) }}</span>
+          </span>
+          <span class="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-4 py-2 text-sm font-semibold text-navy-950">
+            <UIcon name="i-lucide-play" class="size-4" /><span class="hidden sm:inline">{{ t('today.reelsCta') }}</span>
+          </span>
+        </NuxtLink>
+
         <!-- study tracks -->
         <div class="grid gap-4 sm:grid-cols-2">
           <UCard v-for="tr in tracks" :key="tr.id">

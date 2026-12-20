@@ -36,6 +36,14 @@ export const BANKS: Record<Track, Bank> = {
   french: { label: 'French B1', themes: french.themes, items: french.questions as QuizItem[] },
 }
 
+const BY_ID = new Map([...BANKS.civic.items, ...BANKS.french.items].map((i) => [i.id, i]))
+
+/** Any item of either bank, by id. */
+export const itemById = (id: string): QuizItem | undefined => BY_ID.get(id)
+
+/** The bank an item belongs to. */
+export const trackOf = (item: QuizItem): Track => (BANKS.french.items.includes(item) ? 'french' : 'civic')
+
 export function themeLabel(track: Track, id: string): string {
   return BANKS[track].themes.find((t) => t.id === id)?.label ?? id
 }

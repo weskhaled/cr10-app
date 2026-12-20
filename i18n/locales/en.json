@@ -11,7 +11,8 @@
     "examShort": "Exam",
     "officialShort": "Questions",
     "levelShort": "Level",
-    "main": "Main navigation"
+    "main": "Main navigation",
+    "reels": "Reels"
   },
   "track": {
     "civic": "Civic exam",
@@ -83,7 +84,10 @@
     "mockText": "{n} questions in {min} minutes, like the real one — {pass} right answers to pass.",
     "mockLast": "Last: {score} / {total} on {date}.",
     "mockResume": "In progress: {n} of {total} answered.",
-    "mockStart": "Take a mock exam"
+    "mockStart": "Take a mock exam",
+    "reelsTitle": "Reels: swipe to learn",
+    "reelsText": "Short cards for the commute or before sleep, instead of videos — {n} cards in about 10 minutes.",
+    "reelsCta": "Start"
   },
   "check": {
     "checked": "{n} checked",
@@ -328,5 +332,34 @@
     "again": "New mock exam",
     "mistakes": "Your mistakes",
     "noAnswer": "No answer"
+  },
+  "reels": {
+    "close": "Close Reels",
+    "sourceLabel": "Questions from",
+    "source": { "civic": "Civic", "french": "French", "mix": "Mix" },
+    "again": "Again",
+    "didYouKnow": "Did you know?",
+    "quizSoon": "A question on this comes up in a few cards.",
+    "trueOrFalse": "True or false?",
+    "true": "True",
+    "false": "False",
+    "right": "Spot on!",
+    "wrong": "Not this time",
+    "listen": "Listen",
+    "stopListening": "Stop",
+    "fiche": "Fiche",
+    "next": "Next",
+    "swipeHint": "Swipe up",
+    "combo": "{n} right in a row",
+    "soundOn": "Sound on: facts are read aloud",
+    "soundOff": "Sound off",
+    "checkpoint": "Checkpoint",
+    "checkpointText": "{n} cards so far. Missed questions come back in a few cards.",
+    "goalTitle": "Goal reached",
+    "goalText": "{n} cards done. Keep scrolling if you like — or come back later, that's what makes it stick.",
+    "answered": "answered",
+    "rightPct": "right",
+    "bestCombo": "best streak",
+    "keepGoing": "Or keep swiping: the feed goes on."
   }
 }

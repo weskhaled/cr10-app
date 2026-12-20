@@ -11,7 +11,8 @@
     "examShort": "Examen",
     "officialShort": "Questions",
     "levelShort": "Niveau",
-    "main": "Navigation principale"
+    "main": "Navigation principale",
+    "reels": "Reels"
   },
   "track": {
     "civic": "Examen civique",
@@ -95,7 +96,10 @@
     "mockText": "{n} questions en {min} minutes, comme le vrai — {pass} bonnes réponses pour réussir.",
     "mockLast": "Dernier : {score} / {total} le {date}.",
     "mockResume": "En cours : {n} sur {total} répondues.",
-    "mockStart": "Passer un examen blanc"
+    "mockStart": "Passer un examen blanc",
+    "reelsTitle": "Reels : réviser en glissant",
+    "reelsText": "Des cartes courtes pour le trajet ou avant de dormir, à la place des vidéos — {n} cartes en 10 minutes environ.",
+    "reelsCta": "Commencer"
   },
   "check": {
     "checked": "{n} vérifiées",
@@ -344,5 +348,34 @@
     "again": "Nouvel examen blanc",
     "mistakes": "Vos erreurs",
     "noAnswer": "Sans réponse"
+  },
+  "reels": {
+    "close": "Fermer les Reels",
+    "sourceLabel": "Questions de",
+    "source": { "civic": "Civique", "french": "Français", "mix": "Mix" },
+    "again": "Encore",
+    "didYouKnow": "Le savais-tu ?",
+    "quizSoon": "Une question là-dessus arrive dans quelques cartes.",
+    "trueOrFalse": "Vrai ou faux ?",
+    "true": "Vrai",
+    "false": "Faux",
+    "right": "Bien vu !",
+    "wrong": "Pas cette fois",
+    "listen": "Écouter",
+    "stopListening": "Arrêter",
+    "fiche": "Fiche",
+    "next": "Suivante",
+    "swipeHint": "Glissez vers le haut",
+    "combo": "{n} bonnes réponses d’affilée",
+    "soundOn": "Son activé : les cartes « Le savais-tu ? » sont lues",
+    "soundOff": "Son coupé",
+    "checkpoint": "Point d'étape",
+    "checkpointText": "{n} cartes jusqu’ici. Les questions ratées reviennent dans quelques cartes.",
+    "goalTitle": "Objectif atteint",
+    "goalText": "{n} cartes faites. Continuez si vous voulez — ou revenez plus tard, c'est ce qui ancre.",
+    "answered": "répondues",
+    "rightPct": "justes",
+    "bestCombo": "meilleure série",
+    "keepGoing": "Ou continuez à glisser : le fil continue."
   }
 }

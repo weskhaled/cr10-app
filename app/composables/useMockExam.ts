@@ -3,8 +3,6 @@
 import { StorageSerializers } from '@vueuse/core'
 import type { MockResult, MockRun, QuizItem } from '~/types/study'
 
-const CIVIC_BY_ID = new Map(BANKS.civic.items.map((i) => [i.id, i]))
-
 export const useMockExam = createSharedComposable(() => {
   const { cards, today, grade } = useStudy()
   const run = useLocalStorage<MockRun | null>('cr10v2:mock-run', null, { serializer: StorageSerializers.object })
@@ -12,7 +10,7 @@ export const useMockExam = createSharedComposable(() => {
 
   // empty if a question is no longer in the bank (data update): that run can't be scored
   const items = computed<QuizItem[]>(() => {
-    const list = (run.value?.ids ?? []).map((id) => CIVIC_BY_ID.get(id))
+    const list = (run.value?.ids ?? []).map(itemById)
     return list.every(Boolean) ? (list as QuizItem[]) : []
   })
   const answers = computed(() => run.value?.answers ?? [])

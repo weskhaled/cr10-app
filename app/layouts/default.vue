@@ -21,16 +21,18 @@ const languageItems = computed(() =>
     onSelect: () => setLocale(l.code),
   })))
 
+// phone tab bar: the daily ones (the level check is on Today and in the desktop menu)
 const links = computed(() => [
   { label: t('nav.today'), to: '/', icon: 'i-lucide-house', short: t('nav.todayShort') },
+  { label: t('nav.reels'), to: '/reels', icon: 'i-lucide-smartphone', short: t('nav.reels') },
   { label: t('nav.exam'), to: '/exam', icon: 'i-lucide-clipboard-check', short: t('nav.examShort') },
   { label: t('nav.official'), to: '/official', icon: 'i-lucide-landmark', short: t('nav.officialShort') },
   { label: t('nav.listen'), to: '/listen', icon: 'i-lucide-headphones', short: t('nav.listen') },
-  { label: t('nav.level'), to: '/level', icon: 'i-lucide-gauge', short: t('nav.levelShort') },
 ])
 // short labels, so the brand keeps its room in the header
 const desktopLinks = computed(() => [
   ...links.value.map((l) => ({ label: l.to === '/exam' ? l.label : l.short, to: l.to, icon: l.icon })),
+  { label: t('nav.levelShort'), to: '/level', icon: 'i-lucide-gauge' },
   { label: t('nav.settings'), to: '/settings', icon: 'i-lucide-settings' },
 ])
 
@@ -46,12 +48,13 @@ const width = computed(() => (route.meta.wide ? 'max-w-5xl' : 'max-w-3xl'))
           <span class="grid size-8 place-items-center rounded-md bg-primary text-sm font-bold text-inverted" aria-hidden="true">10</span>
           <span class="leading-tight">
             <span class="block text-base font-semibold text-highlighted">Objectif 10 ans</span>
-            <span class="block text-xs font-normal text-muted">{{ t('brand.tagline') }}</span>
+            <span class="block text-xs font-normal text-muted lg:hidden xl:block">{{ t('brand.tagline') }}</span>
           </span>
         </span>
       </template>
 
-      <UNavigationMenu :items="desktopLinks" :ui="{ link: 'text-sm' }" />
+      <!-- icons only when there's room for them next to the labels -->
+      <UNavigationMenu :items="desktopLinks" :ui="{ link: 'text-sm', linkLeadingIcon: 'hidden xl:inline-flex' }" />
 
       <template #right>
         <UDropdownMenu :items="languageItems">
